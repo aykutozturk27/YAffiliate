@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/YAffiliate.Application/YAffiliate.Application.csproj" />
+    <Project Path="src/YAffiliate.Domain/YAffiliate.Domain.csproj" />
+    <Project Path="src/YAffiliate.Infrastructure/YAffiliate.Infrastructure.csproj" />
+    <Project Path="src/YAffiliate.MvcWebUI/YAffiliate.MvcWebUI.csproj" />
+  </Folder>
+</Solution>

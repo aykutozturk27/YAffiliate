@@ -1,0 +1,76 @@
+﻿@model LoginCommand
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YAffiliate Login</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container mt-5" style="max-width: 420px;">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger text-center">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <h3 class="text-center mb-4">Giriş Yap</h3>
+
+                <form method="post">
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input class="form-control" asp-for="Email" placeholder="Email adresiniz" />
+                        <span class="text-danger" asp-validation-for="Email"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Şifre</label>
+                        <input class="form-control" asp-for="Password" type="password" placeholder="Şifreniz" />
+                        <span class="text-danger" asp-validation-for="Password"></span>
+                    </div>
+
+                    <!-- reCAPTCHA -->
+                    <div class="mb-3">
+                        <div class="g-recaptcha" data-sitekey="@ViewBag.SiteKey"></div>
+                        <input type="hidden" name="CaptchaToken" id="CaptchaToken" />
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary btn-lg" type="submit">Giriş Yap</button>
+                        <a href="/Auth/Register" class="btn btn-outline-warning">Kayıt Ol</a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateCaptchaToken() {
+            var token = document.getElementById("g-recaptcha-response")?.value;
+            if (token) {
+                document.getElementById("CaptchaToken").value = token;
+            }
+        }
+
+        setInterval(updateCaptchaToken, 500);
+    </script>
+    <script src="~/lib/bootstrap/js/bootstrap.min.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</body>
+</html>
+
+

@@ -1,0 +1,35 @@
+﻿@using System.Security.Claims
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YAffiliate</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    @RenderSection("Styles", required: false)
+    @RenderSection("Scripts", required: false)
+
+</head>
+<body>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <header class="shadow-sm mb-4">
+            <div class="container py-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>@User.Identity.Name</strong>
+                    <span class="badge bg-info">Role: @User.FindFirstValue(ClaimTypes.Role)</span>
+                </div>
+
+                <form method="post" asp-action="Logout" asp-controller="Auth">
+                    <button class="btn btn-danger">Logout</button>
+                </form>
+            </div>
+        </header>
+    }
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>

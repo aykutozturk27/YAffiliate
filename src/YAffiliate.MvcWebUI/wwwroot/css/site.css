@@ -1,0 +1,14 @@
+﻿body {
+    font-family: Arial;
+    margin: 20px;
+}
+
+.content {
+    margin-top: 20px;
+}
+
+input {
+    width: 250px;
+    padding: 8px;
+    margin-bottom: 10px;
+}
